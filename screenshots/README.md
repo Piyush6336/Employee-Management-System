@@ -1,0 +1,1 @@
+Start the frontend and backend, then capture the Login, Dashboard, Employee Listing, Add Employee, Edit Employee, Employee Details, and Departments pages in this folder. Screenshots are intentionally not fabricated.
