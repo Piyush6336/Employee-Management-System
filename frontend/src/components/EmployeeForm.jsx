@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { departmentApi } from "../api";
 import toast from "react-hot-toast";
 const blank = {

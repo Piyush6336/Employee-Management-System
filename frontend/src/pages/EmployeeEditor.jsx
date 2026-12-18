@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { employeeApi } from "../api";
 import EmployeeForm from "../components/EmployeeForm";
@@ -84,7 +84,7 @@ export function EmployeeDetails() {
           ["Department", e.department_name],
           ["Designation", e.designation],
           ["Joining Date", e.joining_date.slice(0, 10)],
-          ["Salary", `₹${Number(e.salary).toLocaleString()}`],
+          ["Salary", `INR ${Number(e.salary).toLocaleString()}`],
           ["Status", <Badge status={e.status} />],
         ].map(([k, v]) => (
           <div key={k}>

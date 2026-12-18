@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { employeeApi, departmentApi } from "../api";
 import { Badge, Empty, Loading, Pagination } from "../components/UI";

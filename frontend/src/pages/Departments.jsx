@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { departmentApi } from "../api";
 import { Empty, Loading } from "../components/UI";
 import ConfirmDialog from "../components/ConfirmDialog";

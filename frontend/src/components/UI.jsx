@@ -1,3 +1,4 @@
+import React from "react";
 import { LoaderCircle, Inbox, ChevronLeft, ChevronRight } from "lucide-react";
 export const Loading = () => (
   <div className="flex justify-center p-10">

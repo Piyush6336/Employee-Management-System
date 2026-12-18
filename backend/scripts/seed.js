@@ -39,22 +39,32 @@ const titles = [
   "Operations Manager",
 ];
 try {
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+    throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set in backend/.env");
+  }
   for (const d of departments)
     await pool.query(
       "INSERT INTO departments (department_name,description) VALUES ($1,$2) ON CONFLICT (department_name) DO NOTHING",
       d,
     );
-  const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD || "Admin@123", 10);
+  const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
   await pool.query(
     "INSERT INTO users (name,email,password) VALUES ($1,$2,$3) ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,password=EXCLUDED.password",
     [
       process.env.ADMIN_NAME || "Administrator",
-      process.env.ADMIN_EMAIL || "admin@example.com",
+      process.env.ADMIN_EMAIL.toLowerCase(),
       hash,
     ],
   );
+  const departmentRows = await pool.query(
+    "SELECT id, department_name FROM departments WHERE department_name = ANY($1)",
+    [departments.map(([name]) => name)],
+  );
+  const departmentIds = new Map(
+    departmentRows.rows.map((department) => [department.department_name, department.id]),
+  );
   for (let i = 0; i < names.length; i++) {
-    const dept = (i % 5) + 1;
+    const dept = departmentIds.get(departments[i % departments.length][0]);
     await pool.query(
       "INSERT INTO employees (name,email,phone,department_id,designation,joining_date,salary,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (email) DO NOTHING",
       [

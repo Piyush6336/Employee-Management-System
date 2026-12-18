@@ -51,7 +51,7 @@ Employee list query parameters: `page`, `limit` (5, 10, 20), `search`, `departme
 
 ## Design notes
 
-Departments have a one-to-many relationship with employees. The foreign key is restrictive, so PostgreSQL blocks deleting assigned departments. The backend flow is routes → middleware → controller → repository → PostgreSQL. Authentication is verified from the HTTP-only cookie for every management endpoint. Employee pagination, filtering, and counting are all performed by SQL; React only requests the visible page.
+Departments have a one-to-many relationship with employees. The foreign key is restrictive, so PostgreSQL blocks deleting assigned departments. The backend flow is routes -> middleware -> controller -> repository -> PostgreSQL. Authentication is verified from the HTTP-only cookie for every management endpoint. Employee pagination, filtering, and counting are all performed by SQL; React only requests the visible page.
 
 ## Submission notes
 

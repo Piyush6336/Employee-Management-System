@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { dashboardApi } from "../api";
 import { Loading, Badge } from "../components/UI";
 import { Users, UserCheck, UserX, Building2 } from "lucide-react";

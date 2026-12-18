@@ -1,3 +1,4 @@
+import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
@@ -40,7 +41,7 @@ export default function App() {
       />
       <Route
         path="*"
-        element={<div className="p-10">404 — Page not found</div>}
+        element={<div className="p-10">404 - Page not found</div>}
       />
     </Routes>
   );
