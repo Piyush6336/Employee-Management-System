@@ -2,10 +2,11 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { pool } from "../config/db.js";
 import { AppError } from "../utils/AppError.js";
+const isProduction = process.env.NODE_ENV === "production";
 const options = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: isProduction,
+  sameSite: "lax",
   maxAge: 86400000,
 };
 export const login = async (req, res, next) => {

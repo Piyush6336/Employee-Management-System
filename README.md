@@ -14,7 +14,7 @@ A full-stack HR administration application for managing employees and department
 
 React, Vite, Tailwind CSS, Axios, Recharts, Node.js, Express, PostgreSQL (`pg`), JWT and bcrypt.
 
-## Setup
+## Local development
 
 1. Create a PostgreSQL database: `CREATE DATABASE employee_management;`
 2. Copy `backend/.env.example` to `backend/.env` and set the PostgreSQL values, JWT secret, and administrator credentials.
@@ -33,6 +33,41 @@ React, Vite, Tailwind CSS, Axios, Recharts, Node.js, Express, PostgreSQL (`pg`),
    `npm run dev`
 
 Open `http://localhost:5173`. Log in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` configured in the backend environment file. The seed is idempotent and creates five departments plus twenty employees.
+
+## Render deployment
+
+Deploy this repository as one Render **Web Service** and create a separate Render PostgreSQL database. The Express service builds and serves `frontend/dist`, so no separate static site is required.
+
+1. Create a Render PostgreSQL database and copy its **External Database URL**.
+2. Create a Web Service connected to this repository.
+3. Set the following environment variables in the Web Service:
+
+   ```text
+   NODE_ENV=production
+   DATABASE_URL=<Render PostgreSQL External Database URL>
+   JWT_SECRET=<long random secret>
+   JWT_EXPIRES_IN=1d
+   ADMIN_NAME=Administrator
+   ADMIN_EMAIL=<administrator email>
+   ADMIN_PASSWORD=<strong administrator password>
+   ```
+
+   Render supplies `PORT`; do not set it manually. Do not set `VITE_API_URL` in Render: the production frontend uses same-origin `/api` automatically. `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `CLIENT_URL` are only needed for local development.
+
+4. Use these Render service settings:
+
+   ```text
+   Build Command: npm run install:all && npm run build
+   Start Command: npm run start
+   ```
+
+5. After the first deploy, open the Render Web Service shell and run:
+
+   ```text
+   npm run db:init
+   ```
+
+`db:init` safely applies the idempotent schema and seed data. It does not delete tables, truncate records, or overwrite an existing administrator account. The production service listens on Render's `PORT` at `0.0.0.0`, trusts Render's proxy, serves SPA routes from the React build, returns JSON for unknown `/api/*` endpoints, and exposes `GET /api/health` for health checks.
 
 ## API
 

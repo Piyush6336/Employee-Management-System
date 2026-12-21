@@ -13,10 +13,13 @@ import {
   listRules,
 } from "../validators/index.js";
 const r = Router();
+r.get("/health", (req, res) => res.status(200).json({ success: true, message: "OK" }));
 r.post("/auth/login", loginRules, validate, auth.login);
 r.post("/auth/logout", auth.logout);
 r.get("/auth/me", requireAuth, auth.me);
-r.use(requireAuth);
+r.use("/dashboard", requireAuth);
+r.use("/employees", requireAuth);
+r.use("/departments", requireAuth);
 r.get("/dashboard/stats", dash.stats);
 r.get("/employees", listRules, validate, emp.list);
 r.post("/employees", employeeRules, validate, emp.create);

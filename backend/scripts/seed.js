@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import bcrypt from "bcrypt";
+import { fileURLToPath } from "url";
 import { pool } from "../src/config/db.js";
 dotenv.config();
 const departments = [
@@ -38,9 +39,9 @@ const titles = [
   "Marketing Specialist",
   "Operations Manager",
 ];
-try {
+export const seedDatabase = async () => {
   if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
-    throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set in backend/.env");
+    throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set");
   }
   for (const d of departments)
     await pool.query(
@@ -49,7 +50,7 @@ try {
     );
   const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
   await pool.query(
-    "INSERT INTO users (name,email,password) VALUES ($1,$2,$3) ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,password=EXCLUDED.password",
+    "INSERT INTO users (name,email,password) VALUES ($1,$2,$3) ON CONFLICT (email) DO NOTHING",
     [
       process.env.ADMIN_NAME || "Administrator",
       process.env.ADMIN_EMAIL.toLowerCase(),
@@ -81,8 +82,13 @@ try {
     );
   }
   console.log("Seed complete");
-} catch (e) {
-  console.error(e);
-} finally {
-  await pool.end();
+};
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  seedDatabase()
+    .catch((error) => {
+      console.error("Seed failed:", error.message);
+      process.exitCode = 1;
+    })
+    .finally(() => pool.end());
 }
