@@ -38,13 +38,14 @@ Open `http://localhost:5173`. Log in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` con
 
 Deploy this repository as one Render **Web Service** and create a separate Render PostgreSQL database. The Express service builds and serves `frontend/dist`, so no separate static site is required.
 
-1. Create a Render PostgreSQL database and copy its **External Database URL**.
+1. Create a Render PostgreSQL database and copy its **Internal Database URL**.
 2. Create a Web Service connected to this repository.
 3. Set the following environment variables in the Web Service:
 
    ```text
    NODE_ENV=production
-   DATABASE_URL=<Render PostgreSQL External Database URL>
+   DATABASE_URL=<Render PostgreSQL Internal Database URL>
+   DB_SSL_MODE=disable
    JWT_SECRET=<long random secret>
    JWT_EXPIRES_IN=1d
    ADMIN_NAME=Administrator
@@ -54,7 +55,9 @@ Deploy this repository as one Render **Web Service** and create a separate Rende
 
    Render supplies `PORT`; do not set it manually. Do not set `VITE_API_URL` in Render: the production frontend uses same-origin `/api` automatically. `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `CLIENT_URL` are only needed for local development.
 
-4. Use these Render service settings:
+   `DB_SSL_MODE=disable` is limited to Render's private network when using the Internal Database URL. For an external PostgreSQL URL, use `DB_SSL_MODE=verify-full` and set `DB_SSL_CA` to the server CA certificate (newlines may be written as `\\n`). This keeps certificate verification enabled. SSL parameters such as `sslmode` in `DATABASE_URL` are ignored so they cannot override this policy.
+
+4. Use these Render service settings. The build command installs development dependencies because Tailwind and PostCSS are build-time dependencies:
 
    ```text
    Build Command: npm run install:all && npm run build
