@@ -11,6 +11,7 @@ import {
   departmentRules,
   idRule,
   listRules,
+  normalizeEmployeeListQuery,
 } from "../validators/index.js";
 const r = Router();
 r.get("/health", (req, res) => res.status(200).json({ success: true, message: "OK" }));
@@ -21,7 +22,7 @@ r.use("/dashboard", requireAuth);
 r.use("/employees", requireAuth);
 r.use("/departments", requireAuth);
 r.get("/dashboard/stats", dash.stats);
-r.get("/employees", listRules, validate, emp.list);
+r.get("/employees", normalizeEmployeeListQuery, listRules, validate, emp.list);
 r.post("/employees", employeeRules, validate, emp.create);
 r.get("/employees/:id", idRule, validate, emp.get);
 r.put("/employees/:id", idRule, employeeRules, validate, emp.update);

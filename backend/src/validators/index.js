@@ -24,10 +24,31 @@ export const departmentRules = [
     .withMessage("Department name is required"),
 ];
 export const idRule = [param("id").isInt().withMessage("Invalid ID")];
+export const normalizeEmployeeListQuery = (req, res, next) => {
+  ["departmentId", "status", "search"].forEach((field) => {
+    if (typeof req.query[field] === "string" && !req.query[field].trim()) {
+      delete req.query[field];
+    }
+  });
+  next();
+};
 export const listRules = [
-  query("page").optional().isInt({ min: 1 }),
-  query("limit").optional().isIn(["5", "10", "20"]),
-  query("departmentId").optional().isInt(),
-  query("status").optional().isIn(["Active", "Inactive"]),
-  query("sortOrder").optional().isIn(["asc", "desc"]),
+  query("page").optional().isInt({ min: 1 }).withMessage("Invalid page"),
+  query("limit")
+    .optional()
+    .isIn(["5", "10", "20"])
+    .withMessage("Limit must be 5, 10 or 20"),
+  query("departmentId")
+    .optional({ values: "falsy" })
+    .isInt({ min: 1 })
+    .withMessage("Invalid department ID"),
+  query("status")
+    .optional({ values: "falsy" })
+    .isIn(["Active", "Inactive"])
+    .withMessage("Invalid employment status"),
+  query("search").optional({ values: "falsy" }).trim().isLength({ max: 100 }),
+  query("sortOrder")
+    .optional()
+    .isIn(["asc", "desc"])
+    .withMessage("Invalid sort order"),
 ];

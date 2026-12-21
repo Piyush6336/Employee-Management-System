@@ -10,8 +10,9 @@ export const list = async ({
 }) => {
   let where = [],
     v = [];
-  if (search) {
-    v.push("%" + search + "%");
+  const normalizedSearch = typeof search === "string" ? search.trim() : "";
+  if (normalizedSearch) {
+    v.push("%" + normalizedSearch + "%");
     where.push(`e.name ILIKE $${v.length}`);
   }
   if (departmentId) {

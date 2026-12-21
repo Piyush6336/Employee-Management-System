@@ -5,7 +5,19 @@ export const authApi = {
   me: () => client.get("/auth/me"),
 };
 export const employeeApi = {
-  list: (p) => client.get("/employees", { params: p }),
+  list: (filters = {}) => {
+    const params = {
+      page: filters.page || 1,
+      limit: filters.limit || 10,
+      sortOrder: filters.sortOrder || "desc",
+    };
+
+    if (filters.search?.trim()) params.search = filters.search.trim();
+    if (filters.departmentId) params.departmentId = filters.departmentId;
+    if (filters.status) params.status = filters.status;
+
+    return client.get("/employees", { params });
+  },
   get: (id) => client.get(`/employees/${id}`),
   create: (x) => client.post("/employees", x),
   update: (id, x) => client.put(`/employees/${id}`, x),
