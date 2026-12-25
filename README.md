@@ -91,6 +91,16 @@ Employee list query parameters: `page`, `limit` (5, 10, 20), `search`, `departme
 
 Departments have a one-to-many relationship with employees. The foreign key is restrictive, so PostgreSQL blocks deleting assigned departments. The backend flow is routes -> middleware -> controller -> repository -> PostgreSQL. Authentication is verified from the HTTP-only cookie for every management endpoint. Employee pagination, filtering, and counting are all performed by SQL; React only requests the visible page.
 
-## Submission notes
+## Containers
 
-`postman/EmployeeManagement.postman_collection.json` has ready-to-import requests and a `baseUrl` variable. Put real screenshots into `screenshots/` after starting the app: capture Login, Dashboard, Employee Listing, Add, Edit, Detail, and Departments. No screenshots are included because this workspace did not have browser tooling or a running database during implementation.
+Set `DB_PASSWORD`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in your shell or an untracked root `.env` file. Run `docker compose up -d --build`, then initialize a new database with `docker compose exec app npm run db:init`. Back up the persistent `postgres_data` volume. Production cookies require HTTPS, so use an HTTPS reverse proxy in front of the app.
+
+## Community and roadmap
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md). Future contributions could improve accessibility, automated test coverage, deployment documentation, and administrator account management. Discuss proposed features in an issue first.
+
+Run `npm run lint --prefix backend`, `npm run lint --prefix frontend`, `npm test --prefix backend`, and `npm test --prefix frontend` for the current checks. These smoke tests do not replace PostgreSQL-backed integration tests.
+
+## Live demo
+
+Demo URL: https://employee-management-system-1-myue.onrender.com (availability has not been verified from the current environment).
